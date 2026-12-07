@@ -18,7 +18,7 @@
   - **实时模式**：通过 Altium 官方内置脚本引擎 `-RScriptingSystem:RunScript` 驱动 [`bridge/AltiumMCPBridge.pas`](bridge/AltiumMCPBridge.pas)，无需安装第三方插件即可操作正在运行的 `X2.EXE`。
 - **毫米坐标直接驱动**：读取板框尺寸、导出全板器件清单（位号/封装/XY/旋转/顶底层）、按位号精准移动旋转器件、触发在线 DRC 及一键导出 3D `.STEP` 文件。
 - **支持任意自定义 DelphiScript**：通过 `run_delphiscript` 工具可直接触发团队已有的 `.PrjScr` / `.pas` 批处理自动化脚本。
-- **原生联动 SOLIDWORKS 实现 ECAD ↔ MCAD 机电协同**：配合兄弟仓库 [**solidworks-2025-mcp**](https://github.com/luckboy0214-tech/solidworks-2025-mcp)，可让 AI 自动导出 Altium 3D PCB `.STEP` 并在 SOLIDWORKS 2025 中导入、测绘最高器件包络并生成带注塑拔模的配套外壳。
+- **原生联动 SOLIDWORKS 实现 ECAD ↔ MCAD 机电协同**：配合兄弟仓库 [**`solidworks-mcp`**](https://github.com/luckboy0214-tech/solidworks-mcp)，可让 AI 自动导出 Altium 3D PCB `.STEP` 并在 SOLIDWORKS 中导入、测绘最高器件包络并生成带注塑拔模的配套外壳。
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
     B -->|"Offline Parser"| C[".PrjPcb / BOM / DRC<br/>/ Netlist Files"]
     B -->|"UTF-8 Mailbox<br/>request.txt -> response.json"| D["bridge/AltiumMCPBridge.pas<br/>(DelphiScript Bridge)"]
     D <-->|"X2.EXE -RScriptingSystem:RunScript"| E["Altium Designer<br/>(Active .PcbDoc / .SchDoc)"]
-    E -.->|"3D .STEP Export"| F["SOLIDWORKS 2025 MCP<br/>(ECAD-MCAD Co-Design)"]
+    E -.->|"3D .STEP Export"| F["SOLIDWORKS MCP (solidworks-mcp)<br/>(ECAD-MCAD Co-Design)"]
 ```
 
 技术细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
@@ -115,12 +115,12 @@ node verify.mjs
 
 ---
 
-## ECAD ↔ MCAD 机电协同工作流（联动 SOLIDWORKS 2025 MCP）
+## ECAD ↔ MCAD 机电协同工作流（联动 `solidworks-mcp`）
 
-同时配置本仓库与 [**`solidworks-2025-mcp`**](https://github.com/luckboy0214-tech/solidworks-2025-mcp) 后，你可以直接用一句自然语言让 AI 打通电路板与机械结构：
+同时配置本仓库与 [**`solidworks-mcp`**](https://github.com/luckboy0214-tech/solidworks-mcp) 后，你可以直接用一句自然语言让 AI 打通电路板与机械结构：
 
 > 1. 调用 `altium-designer` 的 `get_active_pcb_info` 读取当前 PCB 板框尺寸，并调用 `export_pcb_step` 导出到 `D:\work\board.step`。
-> 2. 调用 `solidworks-2025` 的 `open_cad_document` 直接导入 `D:\work\board.step`，通过 `get_active_model_info` 测量最高元器件 Z 轴高度。
+> 2. 调用 `solidworks-mcp` 的 `open_cad_document` 直接导入 `D:\work\board.step`，通过 `get_active_model_info` 测量最高元器件 Z 轴高度。
 > 3. 自动生成匹配该 PCB 尺寸、带 `1.0° / 1.5°` 注塑拔模与 USB 精准开孔的 3D 外壳零件并导出 `.STEP` 回传校核。
 
 ---

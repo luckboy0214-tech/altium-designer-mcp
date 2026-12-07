@@ -370,7 +370,7 @@ server.registerTool({
 
 server.registerTool({
   name: 'export_pcb_step',
-  description: 'Export the active Altium .PcbDoc as a 3D STEP model (.step) for seamless ECAD-MCAD co-design (e.g. direct import via solidworks-2025-mcp).',
+  description: 'Export the active Altium .PcbDoc as a 3D STEP model (.step) for seamless ECAD-MCAD co-design (e.g. direct import via solidworks-mcp).',
   inputSchema: {
     type: 'object',
     required: ['output_path'],
