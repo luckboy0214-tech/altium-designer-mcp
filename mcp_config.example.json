@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "altium-designer": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\altium-designer-mcp\\server.mjs"
+      ],
+      "env": {
+        "ALTIUM_DIR": "C:\\Program Files\\Altium\\AD24",
+        "ALTIUM_EXE": "C:\\Program Files\\Altium\\AD24\\X2.EXE"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "altium-designer-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP (Model Context Protocol) server for Altium Designer (AD22-AD25 / ProAD24) combining offline .PrjPcb/BOM/DRC inspection with live DelphiScript PCB automation and 3D STEP export.",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "altium-designer-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node verify.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "altium",
+    "altium-designer",
+    "eda",
+    "pcb",
+    "delphiscript",
+    "ecad-mcad",
+    "step-export",
+    "ai-agent",
+    "antigravity"
+  ],
+  "author": "luckboy0214-tech",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luckboy0214-tech/altium-designer-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
