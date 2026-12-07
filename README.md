@@ -125,6 +125,18 @@ node verify.mjs
 
 ---
 
+## 内置通用 Agent Skill（`altium-pcb-workflow`）
+
+本仓库内置了一套适用于**任意硬件/PCB 项目**的通用工作流 Skill：[`skills/altium-pcb-workflow/`](skills/altium-pcb-workflow/SKILL.md)，按真实硬件研发逻辑指导 AI 作业：
+
+- **分步骤边聊边确认**：在动板前分轮确认工程路径、坐标原点、板厂 DFM 能力、安规爬电距离与不可挪动的结构锁定器件清单；
+- **先建基线、改后必跑 DRC**：离线优先体检，实时改动前先拍板框/器件/网络快照，任何改动后强制执行 DRC 并按 P0/P1/P2 分级汇报；
+- **内置硬件速查与脚本范式**：[`references/pcb-dfm-safety-checklist.md`](skills/altium-pcb-workflow/references/pcb-dfm-safety-checklist.md) 与 [`references/delphiscript-patterns.md`](skills/altium-pcb-workflow/references/delphiscript-patterns.md)。
+
+**安装 Skill 到全局（跨所有项目通用）**：将 `skills/altium-pcb-workflow/` 复制到 `~/.agents/skills/`（或项目内 `.agents/skills/`）即可被 Antigravity / Claude Code / Codex / Cursor 等 Agent 自动识别。
+
+---
+
 ## 目录结构
 
 ```text
@@ -135,6 +147,12 @@ altium-designer-mcp/
 ├── bridge/
 │   ├── AltiumMCPBridge.PrjScr          # Altium 脚本工程描述文件
 │   └── AltiumMCPBridge.pas             # DelphiScript 实时 PCB 自动化桥接脚本
+├── skills/
+│   └── altium-pcb-workflow/            # 通用 PCB 工程审查、布局与机电协同 Agent Skill
+│       ├── SKILL.md
+│       └── references/
+│           ├── pcb-dfm-safety-checklist.md
+│           └── delphiscript-patterns.md
 ├── docs/
 │   └── ARCHITECTURE.md                 # 离线解析与 DelphiScript IPC 架构详解
 ├── verify.mjs                          # 端到端 MCP 协议自动化测试脚本
